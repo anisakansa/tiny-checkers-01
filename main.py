@@ -77,6 +77,7 @@ def ev(bm,bk,wm,wk,t):
 TT={}
 ND=0
 BG=6000
+MC=0
 class C(Exception):pass
 def qs(bm,bk,wm,wk,t,a,b):
  global ND
@@ -117,9 +118,12 @@ def sr(bm,bk,wm,wk,t,d,a,b):
  if len(TT)>60000:TT.clear()
  return o
 def ch(bm,bk,wm,wk,t,lg):
- global ND,BG
+ global ND,BG,MC
+ MC+=1
  n=(bm|bk|wm|wk).bit_count()
- BG=20000 if n<=8 else 12000 if n<=12 else 6000
+ BG=40000 if n<=8 else 25000 if n<=12 else 12000
+ if MC>700:BG//=2
+ if MC>1100:BG//=2
  ND=0;z=gn(bm,bk,wm,wk,t);bo=None
  try:
   for d in range(1,13):
@@ -140,5 +144,3 @@ while True:
   try:mv=lg[0]if len(lg)==1 else ch(bm,bk,wm,wk,t,lg)
   except Exception:mv=gd(lg)
   g=post("/move",{"game":g["game"],"move":mv})
- print(g["game"],g["outcome"],file=sys.stderr)
-print(g["wins"],g["draws"],g["losses"],file=sys.stderr)
