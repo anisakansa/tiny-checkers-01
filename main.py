@@ -63,7 +63,7 @@ def ap(bm,bk,wm,wk,t,m):
  return bm,bk,on,ok
 def ev(bm,bk,wm,wk,t):
  s=0;n=0;ma=0
- for b,k,v in((bm,0,100),(bk,1,250),(wm,0,-100),(wk,1,-250)):
+ for b,k,v in((bm,0,100),(bk,1,300),(wm,0,-100),(wk,1,-300)):
   m=b
   while m:
    x=m&-m;i=x.bit_length()-1;m^=x;n+=1;ma+=v
