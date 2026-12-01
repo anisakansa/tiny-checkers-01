@@ -121,9 +121,9 @@ def ch(bm,bk,wm,wk,t,lg):
  global ND,BG,MC
  MC+=1
  n=(bm|bk|wm|wk).bit_count()
- BG=40000 if n<=8 else 25000 if n<=12 else 12000
- if MC>700:BG//=2
- if MC>1100:BG//=2
+ BG=30000 if n<=8 else 18000 if n<=12 else 8000
+ if MC>600:BG//=2
+ if MC>1000:BG//=2
  ND=0;z=gn(bm,bk,wm,wk,t);bo=None
  try:
   for d in range(1,13):
