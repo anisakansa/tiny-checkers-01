@@ -13,30 +13,30 @@ def post(p,b):
  q=U.Request(E+p,data=json.dumps(b).encode(),headers={"content-type":"application/json"})
  try:
   with U.urlopen(q)as r:return json.load(r)
- except Exception:sys.exit(1)
+ except:sys.exit(1)
 def nm(i):
  return F[(i%4)*2+(i//4)%2]+str(i//4+1)
 def st(m):
  return "".join(nm(i)for i in m[0])
 def gd(lg):
- return max(lg,key=lambda v:(len(v),abs(int(v[3])-int(v[1]))))
+ return max(lg,key=len)
 def ps(p):
- b=[0,0,0,0]
+ b=[0]*4
  for i,c in enumerate(p[:32]):
   if c!=".":b["bBwW".index(c)]|=1<<i
  return b
 def gn(bm,bk,wm,wk,t):
  if t:mn,mk,on,ok=wm,wk,bm,bk;fw=-1
  else:mn,mk,on,ok=bm,bk,wm,wk;fw=1
- oc=bm|bk|wm|wk;R=[];cr=7 if t else 0
+ oc=bm|bk|wm|wk;R=[];cr=0 if t else 7
  def rc(s,mn,mk,on,ok,oc,ph,cp):
-  k=(mk>>s)&1;g=0
+  k=(mk>>s)&1;g=0;S=1<<s
   for a,l,d in N[s]:
    if l>=0 and((on|ok)>>a&1)and not(oc>>l&1)and(k or d==fw):
-    g=1;no=on&~(1<<a);ko=ok&~(1<<a);oo=oc^(1<<s)^(1<<l)^(1<<a)
-    if k:rc(l,mn,mk^(1<<s)^(1<<l),no,ko,oo,ph+(l,),cp|(1<<a))
-    elif l//4==cr:R.append((ph+(l,),cp|(1<<a),1))
-    else:rc(l,mn^(1<<s)^(1<<l),mk,no,ko,oo,ph+(l,),cp|(1<<a))
+    g=1;A=1<<a;L=1<<l;no=on&~A;ko=ok&~A;oo=oc^S^L^A
+    if k:rc(l,mn,mk^S^L,no,ko,oo,ph+(l,),cp|A)
+    elif l//4==cr:R.append((ph+(l,),cp|A,1))
+    else:rc(l,mn^S^L,mk,no,ko,oo,ph+(l,),cp|A)
   if not g and cp:R.append((ph,cp,0))
  m=mn|mk
  while m:
@@ -46,15 +46,15 @@ def gn(bm,bk,wm,wk,t):
  while m:
   x=m&-m;s=x.bit_length()-1;m^=x;k=(mk>>s)&1
   for a,l,d in N[s]:
-   if not(oc>>a&1)and(k or d==fw):R.append(((s,a),0,1 if a//4==cr else 0))
+   if not(oc>>a&1)and(k or d==fw):R.append(((s,a),0,1 if a//4==cr and not k else 0))
  return R
 def ap(bm,bk,wm,wk,t,m):
  p,c,cr=m;a=p[0];b=p[-1]
  u,v,w,x=(wm,wk,bm,bk)if t else(bm,bk,wm,wk)
- w&=~c;x&=~c
- if cr:u&=~(1<<a);v|=1<<b
- elif(v>>a)&1:v^=(1<<a)|(1<<b)
- else:u^=(1<<a)|(1<<b)
+ w&=~c;x&=~c;A=1<<a;B=1<<b
+ if cr:u&=~A;v|=B
+ elif(v>>a)&1:v^=A|B
+ else:u^=A|B
  return(u,v,w,x)if t==0 else(w,x,u,v)
 def ev(bm,bk,wm,wk,t):
  s=0;n=0;ma=0
@@ -66,7 +66,7 @@ def ev(bm,bk,wm,wk,t):
    if k:s+=v+3*(min(f,7-f)+min(r,7-r))-6
    else:
     q=r if v>0 else 7-r
-    s+=v+A[q]+(3 if 1<r<6 and 1<f<6 else 0)+(8 if q==0 and f in(2,6) else 0)
+    s+=v+A[q]+(3 if 1<r<6 and 1<f<6 else 0)+(8 if q==0 and f%4==2 else 0)
  s+=ma*(24-n)//96
  return(s if t==0 else -s)+3
 TT={}
@@ -91,11 +91,12 @@ def qs(bm,bk,wm,wk,t,a,b):
    if s>a:a=s
    if a>=b:break
  return a
-def sr(bm,bk,wm,wk,t,d,a,b):
+def sr(bm,bk,wm,wk,t,d,a,b,q):
+ if q>39:return 0
  global ND
  ND+=1
  if ND>BG:raise C
- k=(bm,bk,wm,wk,t);e=TT.get(k)
+ k=(bm,bk,wm,wk,t,q);e=TT.get(k)
  if e and e[0]>=d:
   if e[2]==0:return e[1]
   if e[2]==1 and e[1]>=b:return e[1]
@@ -103,14 +104,15 @@ def sr(bm,bk,wm,wk,t,d,a,b):
  if d<=0:return qs(bm,bk,wm,wk,t,a,b)
  z=gn(bm,bk,wm,wk,t)
  if not z:return -9999-d
- z.sort(key=lambda m:(-(m==K[d]),-H[m[0][0]*32+m[0][-1]],-m[1].bit_count(),-m[2]))
+ z.sort(key=lambda m:(m!=K[d],-H[m[0][0]*32+m[0][-1]],-m[1].bit_count(),-m[2]))
  if e and e[3]in z:z.remove(e[3]);z.insert(0,e[3])
  o=a;bv=None
  for j,m in enumerate(z):
+  nq=0 if m[1] else q+1
   if j:
-   s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-o-1,-o)
-   if o<s<b:s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-b,-a)
-  else:s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-b,-a)
+   s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-o-1,-o,nq)
+   if o<s<b:s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-b,-a,nq)
+  else:s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-b,-a,nq)
   if s>o:o=s;bv=m
   if o>=b:
    if not m[1]:H[m[0][0]*32+m[0][-1]]+=d*d;K[d]=m
@@ -119,7 +121,7 @@ def sr(bm,bk,wm,wk,t,d,a,b):
  TT[k]=(d,o,fl,bv)
  if len(TT)>60000:TT.clear()
  return o
-def ch(bm,bk,wm,wk,t,lg):
+def ch(bm,bk,wm,wk,t,lg,q):
  global ND,BG,MC
  MC+=1
  n=(bm|bk|wm|wk).bit_count()
@@ -130,7 +132,8 @@ def ch(bm,bk,wm,wk,t,lg):
   for d in range(1,13):
    o=-30000;bb=None
    for m in z:
-    s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-30000,-o)
+    nq=0 if m[1] else q+1
+    s=-sr(*ap(bm,bk,wm,wk,t,m),1-t,d-1,-30000,-o,nq)
     if s>o:o=s;bb=m
    bo=bb;z.sort(key=lambda m:m!=bb)
  except C:pass
@@ -141,7 +144,7 @@ while True:
  g=post("/game",{})
  if g["status"]=="done":break
  while g["status"]=="your_move":
-  p=g["position"];bm,bk,wm,wk=ps(p);t=p[33]>"b";lg=g["legal_moves"]
-  try:mv=lg[0]if len(lg)==1 else ch(bm,bk,wm,wk,t,lg)
+  p=g["position"];bm,bk,wm,wk=ps(p);t=p[33]>"b";Q=int(p[35:]);lg=g["legal_moves"]
+  try:mv=lg[0]if len(lg)==1 else ch(bm,bk,wm,wk,t,lg,Q)
   except Exception:mv=gd(lg)
   g=post("/move",{"game":g["game"],"move":mv})
