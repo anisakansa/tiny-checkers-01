@@ -96,7 +96,7 @@ def sr(bm,bk,wm,wk,t,d,a,b,q):
  global ND
  ND+=1
  if ND>BG:raise C
- k=(bm,bk,wm,wk,t,q);e=TT.get(k)
+ k=(bm,bk,wm,wk,t,q*(q>25));e=TT.get(k)
  if e and e[0]>=d:
   if e[2]==0:return e[1]
   if e[2]==1 and e[1]>=b:return e[1]
